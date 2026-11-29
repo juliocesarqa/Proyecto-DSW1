@@ -1,0 +1,11 @@
+/* Estilos del panel de administración (Areas/Admin) */
+.titulo-pagina { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+.titulo-pagina h2 { margin: 0; font-size: 1.6rem; }
+.card-crud { border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.table thead th { white-space: nowrap; font-size: .85rem; text-transform: uppercase; letter-spacing: .02em; color: #555; }
+.tarjeta-modulo { transition: transform .15s, box-shadow .15s; }
+.tarjeta-modulo:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+dl.detalle dt { color: #666; font-weight: 600; }
+dl.detalle dd { margin-bottom: .75rem; }
+.field-validation-error, .input-validation-error + .text-danger { font-size: .85rem; }
+.input-validation-error { border-color: #dc3545 !important; }

@@ -1,0 +1,61 @@
+@model RegistrarUsuarioDto
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Nuevo usuario";
+}
+
+<div class="titulo-pagina">
+    <h2>Nuevo usuario</h2>
+</div>
+
+<div class="card card-crud">
+    <div class="card-body">
+        <form id="frmCrud">
+            <div class="alert alert-info small">El usuario se registra con el rol <strong>Cliente</strong>. Luego puedes cambiarlo desde "Editar".</div>
+            <div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="nombre" class="form-label"></label>
+        <input asp-for="nombre" class="form-control" />
+        <span asp-validation-for="nombre" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="correo" class="form-label"></label>
+        <input asp-for="correo" class="form-control" type="email" />
+        <span asp-validation-for="correo" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="clave" class="form-label"></label>
+        <input asp-for="clave" class="form-control" type="password" />
+        <span asp-validation-for="clave" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="documentoIdentidad" class="form-label"></label>
+        <input asp-for="documentoIdentidad" class="form-control" />
+        <span asp-validation-for="documentoIdentidad" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="fechaNacimiento" class="form-label"></label>
+        <input asp-for="fechaNacimiento" class="form-control" type="date" />
+        <span asp-validation-for="fechaNacimiento" class="text-danger small"></span>
+    </div>
+            </div>
+            <hr />
+            <button type="submit" class="btn btn-primary">Registrar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        Crud.formulario({
+            form: '#frmCrud',
+            api: '/api/usuarios',
+            id: 0,
+            volver: '@Url.Action("Index")',
+            apiCrear: '/api/usuarios/registrar',
+            selects: []
+        });
+    </script>
+}

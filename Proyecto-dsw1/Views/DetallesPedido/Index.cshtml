@@ -1,0 +1,50 @@
+@model IEnumerable<DetallePedido>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Detalles de pedido";
+}
+
+<div class="titulo-pagina">
+    <h2>Detalles de pedido <span class="badge bg-secondary fs-6 align-middle" id="totalRegistros">0</span></h2>
+    <div class="d-flex gap-2">
+        <input type="search" id="txtBuscar" class="form-control" placeholder="Buscar..." />
+        <a asp-action="Create" class="btn btn-primary text-nowrap">+ Nuevo</a>
+    </div>
+</div>
+
+<div class="card card-crud">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="tabla">
+                <thead class="table-light">
+                    <tr>
+                        <th>@Html.DisplayNameFor(m => m.pedidoId)</th>
+                        <th>@Html.DisplayNameFor(m => m.productoId)</th>
+                        <th>@Html.DisplayNameFor(m => m.cantidad)</th>
+                        <th>@Html.DisplayNameFor(m => m.precioUnitario)</th>
+                        <th>@Html.DisplayNameFor(m => m.subtotal)</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        Crud.index({
+            api: '/api/detallespedido',
+            base: '@Url.Action("Index")'.replace(/\/Index$/, ''),
+            tabla: '#tabla',
+            columnas: [
+                { campo: 'pedidoId', lookup: { api: '/api/pedidos', texto: 'numeroPedido' } },
+                { campo: 'productoId', lookup: { api: '/api/productos', texto: 'nombre' } },
+                { campo: 'cantidad' },
+                { campo: 'precioUnitario', tipo: 'moneda' },
+                { campo: 'subtotal', tipo: 'moneda' }
+            ]
+        });
+    </script>
+}

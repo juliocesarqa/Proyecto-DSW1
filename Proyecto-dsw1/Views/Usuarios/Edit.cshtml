@@ -1,0 +1,67 @@
+@model ActualizarUsuarioDto
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Editar usuario";
+}
+
+<div class="titulo-pagina">
+    <h2>Editar usuario</h2>
+</div>
+
+<div class="card card-crud">
+    <div class="card-body">
+        <form id="frmCrud">
+            <input type="hidden" asp-for="Id" />
+            <div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="nombre" class="form-label"></label>
+        <input asp-for="nombre" class="form-control" />
+        <span asp-validation-for="nombre" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="correo" class="form-label"></label>
+        <input asp-for="correo" class="form-control" type="email" />
+        <span asp-validation-for="correo" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="documentoIdentidad" class="form-label"></label>
+        <input asp-for="documentoIdentidad" class="form-control" />
+        <span asp-validation-for="documentoIdentidad" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="fechaNacimiento" class="form-label"></label>
+        <input asp-for="fechaNacimiento" class="form-control" type="date" />
+        <span asp-validation-for="fechaNacimiento" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="RolId" class="form-label"></label>
+        <select asp-for="RolId" class="form-select"><option value="">Cargando...</option></select>
+        <span asp-validation-for="RolId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="clave" class="form-label"></label>
+        <input asp-for="clave" class="form-control" type="password" data-vacio-null autocomplete="new-password" placeholder="Déjalo vacío para no cambiarla" />
+        <span asp-validation-for="clave" class="text-danger small"></span>
+    </div>
+            </div>
+            <hr />
+            <button type="submit" class="btn btn-warning">Guardar cambios</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        Crud.formulario({
+            form: '#frmCrud',
+            api: '/api/usuarios',
+            id: @Model.Id,
+            volver: '@Url.Action("Index")',
+            selects: [
+                { nombre: 'RolId', api: '/api/roles', texto: 'nombre' }
+            ]
+        });
+    </script>
+}

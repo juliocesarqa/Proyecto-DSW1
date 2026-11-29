@@ -1,0 +1,67 @@
+@{
+    var controlador = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Activo(string c) => controlador == c ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Panel ProtecciónTotal</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-controller="Panel" asp-action="Index">ProtecciónTotal · Admin</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuAdmin"
+                    aria-controls="menuAdmin" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuAdmin">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Catálogo</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item @Activo("Categorias")" asp-controller="Categorias" asp-action="Index">Categorías</a></li>
+                            <li><a class="dropdown-item @Activo("Productos")" asp-controller="Productos" asp-action="Index">Productos</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Clientes</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item @Activo("Usuarios")" asp-controller="Usuarios" asp-action="Index">Usuarios</a></li>
+                            <li><a class="dropdown-item @Activo("Roles")" asp-controller="Roles" asp-action="Index">Roles</a></li>
+                            <li><a class="dropdown-item @Activo("DireccionesEnvio")" asp-controller="DireccionesEnvio" asp-action="Index">Direcciones de envío</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Ventas</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item @Activo("Pedidos")" asp-controller="Pedidos" asp-action="Index">Pedidos</a></li>
+                            <li><a class="dropdown-item @Activo("DetallesPedido")" asp-controller="DetallesPedido" asp-action="Index">Detalles de pedido</a></li>
+                            <li><a class="dropdown-item @Activo("Pagos")" asp-controller="Pagos" asp-action="Index">Pagos</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <a class="btn btn-outline-light btn-sm" asp-controller="Home" asp-action="Index">Ir a la tienda</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container pb-5">
+        <div id="mensajes"></div>
+        @RenderBody()
+    </div>
+
+    <footer class="text-center text-muted small py-3 border-top bg-white">
+        &copy; @DateTime.Now.Year - ProtecciónTotal · Panel de administración
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/crud.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

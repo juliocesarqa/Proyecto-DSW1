@@ -1,0 +1,124 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Protección Total</title>
+    <link href="~/css/miestilologin.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="contenedor-login">
+        <h2>🔐 Iniciar Sesión</h2>
+        <p class="subtitulo">Bienvenido de nuevo. Ingresa tus credenciales</p>
+
+        <form id="formLogin">
+            <div class="grupo-form">
+                <label for="correo">Correo Electrónico</label>
+                <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" required>
+                <div class="mensaje-error" id="errorCorreo">Ingresa un correo válido</div>
+            </div>
+
+            <div class="grupo-form">
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena" name="contrasena" placeholder="Ingresa tu contraseña" required>
+                <span class="icono-contraseña" id="iconoOjo" title="Mostrar/ocultar contraseña">👁️</span>
+                <div class="mensaje-error" id="errorContrasena">La contraseña es obligatoria</div>
+            </div>
+
+            <div class="contenedor-botones">
+                <button type="submit" class="btn btn-ingresar">Ingresar</button>
+                <a href="/Home/Index" class="btn btn-volver">← Volver al Inicio</a>
+            </div>
+
+            <div class="link-registro">
+                ¿No tienes cuenta? <a href="/Home/Registro">Quiero registrarme</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Mostrar / Ocultar contraseña
+        const campoContrasena = document.getElementById('contrasena');
+        const iconoOjo = document.getElementById('iconoOjo');
+        let contrasenaVisible = false;
+
+        iconoOjo.addEventListener('click', () => {
+            contrasenaVisible = !contrasenaVisible;
+            campoContrasena.type = contrasenaVisible ? 'text' : 'password';
+            iconoOjo.textContent = contrasenaVisible ? '🙈' : '👁️';
+        });
+
+        // Validación simple del formulario
+        const formLogin = document.getElementById('formLogin');
+
+        formLogin.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let valido = true;
+
+            const correo = document.getElementById('correo');
+            const errorCorreo = document.getElementById('errorCorreo');
+            const contrasena = document.getElementById('contrasena');
+            const errorContrasena = document.getElementById('errorContrasena');
+
+            // Reset errores
+            errorCorreo.style.display = 'none';
+            errorContrasena.style.display = 'none';
+            correo.style.borderColor = '';
+            contrasena.style.borderColor = '';
+
+            // Validar correo
+            const regexCorreo = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+            if (!regexCorreo.test(correo.value.trim())) {
+                errorCorreo.style.display = 'block';
+                correo.style.borderColor = 'var(--error)';
+                valido = false;
+            }
+
+            // Validar contraseña
+            if (contrasena.value.trim().length < 1) {
+                errorContrasena.style.display = 'block';
+                contrasena.style.borderColor = 'var(--error)';
+                valido = false;
+            }
+
+            if (!valido) return;
+
+            // Enviar a la API: POST api/usuarios/login
+            const boton = formLogin.querySelector('button[type="submit"]');
+            boton.disabled = true;
+
+            fetch('/api/usuarios/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ correo: correo.value.trim(), clave: contrasena.value })
+            })
+            .then(async resp => {
+                const datos = await resp.json().catch(() => ({}));
+                if (!resp.ok) throw new Error(datos.mensaje || 'Correo o contraseña incorrectos');
+                return datos;
+            })
+            .then(usuario => {
+                sessionStorage.setItem('usuarioNombre', usuario.nombre);
+                sessionStorage.setItem('usuarioRol', usuario.rolId);
+                alert('✅ ¡Bienvenido, ' + usuario.nombre + '!');
+                // Rol 1 = Administrador -> panel del CRUD ; Rol 2 = Cliente -> tienda
+                window.location.href = usuario.rolId === 1 ? '/Panel' : '/Home/Index';
+            })
+            .catch(err => {
+                errorContrasena.textContent = err.message;
+                errorContrasena.style.display = 'block';
+                boton.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>

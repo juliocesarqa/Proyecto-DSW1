@@ -1,0 +1,136 @@
+﻿@model Proyecto_dsw1.DTOs.RegistrarUsuarioDto
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario - Protección Total</title>
+    <link href="~/css/misestilosregistro.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="contenedor-registro">
+        <h2>📝 Crear Cuenta</h2>
+        <p class="subtitulo">Completa tus datos para registrarte</p>
+
+        <!-- El formulario se envía con fetch a la API: POST api/usuarios/registrar -->
+        <form id="formRegistro">
+
+            <!-- Nombre Completo -->
+            <div class="grupo-form">
+                <label asp-for="nombre"></label>
+                <input asp-for="nombre" type="text" placeholder="Tu nombre completo" />
+                <span asp-validation-for="nombre" class="texto-validacion"></span>
+            </div>
+
+            <!-- Correo Electrónico -->
+            <div class="grupo-form">
+                <label asp-for="correo"></label>
+                <input asp-for="correo" type="email" placeholder="tucorreo@ejemplo.com" />
+                <span asp-validation-for="correo" class="texto-validacion"></span>
+            </div>
+
+            <!-- Contraseña -->
+            <div class="grupo-form">
+                <label asp-for="clave"></label>
+                <input asp-for="clave" type="password" id="clave" placeholder="Mínimo 8 caracteres" />
+                <span class="icono-contraseña" id="iconoOjo" title="Mostrar/ocultar contraseña">👁️</span>
+                <span asp-validation-for="clave" class="texto-validacion"></span>
+            </div>
+
+            <!-- Documento de Identidad -->
+            <div class="grupo-form">
+                <label asp-for="documentoIdentidad"></label>
+                <input asp-for="documentoIdentidad" type="text" placeholder="Ej: 12345678" />
+                <span asp-validation-for="documentoIdentidad" class="texto-validacion"></span>
+            </div>
+
+            <!-- Fecha de Nacimiento -->
+            <div class="grupo-form">
+                <label asp-for="fechaNacimiento"></label>
+                <input asp-for="fechaNacimiento" type="date" value="" />
+                <span asp-validation-for="fechaNacimiento" class="texto-validacion"></span>
+            </div>
+
+            <!-- Mensaje general (error del servidor) -->
+            <p id="mensajeRegistro" class="texto-validacion" style="display:none"></p>
+
+            <!-- Botones -->
+            <div class="contenedor-botones">
+                <button type="submit" class="btn btn-registrar">✅ Registrarme</button>
+                <a href="/Home/Login" class="btn btn-volver">← Volver</a>
+            </div>
+
+            <!-- Link a Login -->
+            <div class="link-login">
+                ¿Ya tienes cuenta? <a href="/Home/Login">Quiero iniciar sesión</a>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        // Mostrar / Ocultar contraseña
+        const campoClave = document.getElementById('clave');
+        const iconoOjo = document.getElementById('iconoOjo');
+        let claveVisible = false;
+
+        iconoOjo.addEventListener('click', () => {
+            claveVisible = !claveVisible;
+            campoClave.type = claveVisible ? 'text' : 'password';
+            iconoOjo.textContent = claveVisible ? '🙈' : '👁️';
+        });
+
+        // Enviar registro a la API
+        const form = document.getElementById('formRegistro');
+        const mensaje = document.getElementById('mensajeRegistro');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            mensaje.style.display = 'none';
+
+            // Validación con las DataAnnotations del DTO (jQuery Validation)
+            if (!$(form).valid()) return;
+
+            const boton = form.querySelector('button[type="submit"]');
+            boton.disabled = true;
+
+            const datos = {
+                nombre: form.nombre.value.trim(),
+                correo: form.correo.value.trim(),
+                clave: form.clave.value,
+                documentoIdentidad: form.documentoIdentidad.value.trim(),
+                fechaNacimiento: form.fechaNacimiento.value
+            };
+
+            try {
+                const resp = await fetch('/api/usuarios/registrar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datos)
+                });
+                const respuesta = await resp.json().catch(() => ({}));
+
+                if (!resp.ok) {
+                    let texto = respuesta.mensaje || ('No se pudo registrar (error ' + resp.status + ').');
+                    if (respuesta.errors) texto = Object.values(respuesta.errors).flat().join(' ');
+                    throw new Error(texto);
+                }
+
+                alert('✅ ¡Cuenta creada! Ahora inicia sesión.');
+                window.location.href = '/Home/Login';
+            } catch (err) {
+                mensaje.textContent = err.message;
+                mensaje.style.display = 'block';
+                boton.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

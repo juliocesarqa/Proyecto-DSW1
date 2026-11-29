@@ -1,0 +1,91 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguridad & Protección | Equipos Legales</title>
+    <link href="~/css/misestilos.css" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <div class="contenedor-nav">
+            <nav class="barra-navegacion">
+                <a href="/Home/Index" class="logo">ProtecciónTotal</a>
+                <button class="boton-menu" id="botonMenu">&#9776;</button>
+                <ul class="menu-principal" id="menuPrincipal">
+                    <li><a href="/Home/Index">Inicio</a></li>
+                    <li><a href="/Productos">Productos</a></li>
+                    <li><a href="/Home/Contacto">Contacto</a></li>
+                    <li><a href="/Home/Login">Iniciar Sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="banner">
+        <div class="contenido-banner">
+            <h1>Bienvenido a Protección Total</h1>
+            <p>Tu fuente confiable para equipos de seguridad y protección personal legal. Ofrecemos productos certificados y autorizados para tu tranquilidad y la de tu familia.</p>
+            <a href="/Productos" class="boton-principal">Ver Productos</a>
+        </div>
+    </section>
+
+    <div class="aviso-legal">
+        <h4>⚠️ Aviso Importante</h4>
+        <p>Todos los productos que comercializamos son de uso legal y regulado. El uso indebido de cualquier equipo de seguridad puede ser peligroso e ilegal. Cumplimos con todas las normativas vigentes en el país. Vendemos armas de fuego, municiones y artículos certificados por sucamen.</p>
+    </div>
+
+    <section class="seccion-categorias">
+        <h2>Nuestras Categorías</h2>
+        <div class="cuadricula-categorias">
+            <div class="tarjeta-categoria">
+                <h3>🔒 Protección Personal</h3>
+                <p>Alarmas personales, gas pimienta autorizado, y dispositivos de seguridad aprobados por las autoridades.</p>
+            </div>
+            <div class="tarjeta-categoria">
+                <h3>🏠 Seguridad para el Hogar</h3>
+                <p>Cámaras de vigilancia, cerraduras inteligentes, sistemas de alarma y detectores de movimiento.</p>
+            </div>
+            <div class="tarjeta-categoria">
+                <h3>🎒 Equipo de Autodefensa Legal</h3>
+                <p>Herramientas y dispositivos no letales diseñados para protección propia sin riesgo de lesiones graves.</p>
+            </div>
+            <div class="tarjeta-categoria">
+                <h3>📋 Artículos de Prevención</h3>
+                <p>Botiquines de emergencia, linternas tácticas, y kits de seguridad para situaciones imprevistas.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Protección Total. Todos los derechos reservados.</p>
+        <p>Comercializando productos legales y certificados | Cumpliendo con la normativa vigente en Perú</p>
+    </footer>
+
+    <script>
+            const botonMenu = document.getElementById('botonMenu');
+            const menuPrincipal = document.getElementById('menuPrincipal');
+
+            botonMenu.addEventListener('click', () => {
+                menuPrincipal.classList.toggle('activo');
+            });
+
+            const enlacesMenu = menuPrincipal.querySelectorAll('a');
+            enlacesMenu.forEach(enlace => {
+                enlace.addEventListener('click', () => {
+                    menuPrincipal.classList.remove('activo');
+                });
+            });
+    </script>
+</body>
+</html>
